@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Home Base: a daily companion</title>
-<meta name="claude:search" content="A calm, large-print daily companion for people with Alzheimer’s or memory loss, styled like an iPhone app. Separate sign-in for the person and for caregivers, like school apps with student and teacher logins. Features: a simple home with a next-step card, guided one-step-at-a-time tasks with a helper flag, spoken family introductions, medication acknowledgement and alarms, text and voice settings, caregiver roles, daily routine checklist, medication alarms and log, People page with faces inside floating 3D thought bubbles, Who I Am page, journal, appointments, caregiver notes, Help screen with way home and location sharing, and a caregiver dashboard.">
+<meta name="claude:search" content="A calm, large-print daily companion for people with Alzheimer’s or memory loss, styled like an iPhone app. Separate sign-in for the person and for caregivers, like school apps with student and teacher logins. Features: a simple home with a next-step card, guided one-step-at-a-time tasks with a helper flag, spoken family introductions, medication acknowledgement and alarms, text and voice settings, caregiver roles, data export and delete tools, daily routine checklist, medication alarms and log, People page with faces inside floating 3D thought bubbles, Who I Am page, journal, appointments, caregiver notes, Help screen with way home and location sharing, and a caregiver dashboard.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
@@ -105,6 +105,7 @@ nav{background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none;bor
 nav button{font-size:.85rem;font-weight:700;border-radius:14px;margin:0 .15rem}
 nav button[aria-current="page"]{color:var(--blue);background:color-mix(in srgb,var(--blue) 16%,transparent)}
 nav svg{stroke-width:2.2}
+.fine{font-size:.85rem;color:var(--mute);margin:1rem .3rem}
 </style>
 </head>
 <body>
@@ -129,9 +130,9 @@ const persist=()=>{try{if(ses)localStorage.setItem('hb3-'+ses.code,JSON.stringif
 const pick=k=>Object.fromEntries(k.map(x=>[x,S[x]===undefined?null:S[x]]));
 const cdoc=c=>DB.doc('circles/'+(c||ses.code)),ldoc=c=>DB.doc('circles/'+(c||ses.code)+'/live/s');
 function save(w){persist();if(!DB||!ses)return;clearTimeout(save[w]);save[w]=setTimeout(()=>{const t=Date.now();if(w==='c'){S.tc=t;cdoc().set({...pick(CF),t}).then(()=>{S.ls=Date.now();persist()}).catch(()=>{})}else{S.tl=t;ldoc().set({...pick(LV),t}).then(()=>{S.ls=Date.now();persist()}).catch(()=>{})}persist()},400)}
-function pull(s,keys,tk){if(!s.exists||s.metadata.hasPendingWrites)return;const d=s.data();if((d.t||0)<=(S[tk]||0))return;keys.forEach(k=>{if(d[k]!==undefined&&d[k]!==null)S[k]=d[k]});S[tk]=d.t;S.ls=Date.now();persist();if(!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||''))render()}
+function pull(s,keys,tk){if(!S||!ses||!s.exists||s.metadata.hasPendingWrites)return;const d=s.data();if((d.t||0)<=(S[tk]||0))return;keys.forEach(k=>{if(d[k]!==undefined&&d[k]!==null)S[k]=d[k]});S[tk]=d.t;S.ls=Date.now();persist();if(!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||''))render()}
 function attach(){if(att||!DB||!ses)return;att=true;cdoc().onSnapshot(s=>pull(s,CF,'tc'),()=>{});ldoc().onSnapshot(s=>pull(s,LV,'tl'),()=>{})}
-(async()=>{try{if(window.claude&&claude.use)DB=await claude.use('db')}catch(e){}attach();render()})();
+(async()=>{try{if(window.claude&&claude.use)DB=await claude.use('db')}catch(e){}await Promise.resolve();attach();render()})();
 
 const emptyS=(name,home,pin)=>({me:{name,home,facts:[]},contact:{name:'',phone:''},pin,people:[],tasks:['Brush teeth and wash face|Morning','Get dressed|Morning','Eat breakfast and drink water|Morning','Lock the doors|Evening','Put on pajamas|Evening'].map(a=>({id:uid(),text:a.split('|')[0],time:'',slot:a.split('|')[1]})),meds:[],events:[],caregivers:[],note:null,done:{d:'',ids:[]},log:{},journal:[],loc:null,help:[],tc:0,tl:0});
 const genCode=()=>Array.from({length:6},()=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*31)]).join('');
@@ -156,11 +157,11 @@ function bubbles(items,hub){
 
 function vLogin(){
  const E=err?`<p class="err">${esc(err)}</p>`:'',bk='<button class="pill alt wide" data-a="lm" data-id="home">Back</button>';
- if(lm==='new')return `<h1>Create account</h1><div class="form"><label for="an">Your first name</label><input id="an" autocomplete="off"><label for="ah">Home address</label><input id="ah" autocomplete="off"><label for="ap">4-digit PIN for settings</label><input id="ap" type="password" inputmode="numeric" maxlength="4"></div>${E}<button class="pill wide" data-a="mk">Create account</button>${bk}`;
+ if(lm==='new')return `<h1>Create account</h1><div class="form"><label for="an">Your first name</label><input id="an" autocomplete="off"><label for="ah">Home address</label><input id="ah" autocomplete="off"><label for="ap">4-digit PIN for settings</label><input id="ap" type="password" inputmode="numeric" maxlength="4"></div><p class="fine">${esc(PRIV_SHORT)}</p>${E}<button class="pill wide" data-a="mk">Create account</button>${bk}`;
  if(lm==='sin')return `<h1>Sign in</h1><div class="form"><label for="sc">Care Code</label><input id="sc" autocapitalize="characters" autocomplete="off"><label for="sp">PIN</label><input id="sp" type="password" inputmode="numeric" maxlength="4"></div>${E}<button class="pill wide" data-a="sin">Sign in</button>${bk}`;
  if(lm==='cgin')return `<h1>Caregiver sign in</h1><div class="form"><label for="cc">Care Code</label><input id="cc" autocapitalize="characters" autocomplete="off"><label for="ce">Your phone or email</label><input id="ce" autocomplete="off"></div>${E}<button class="pill wide" data-a="cgin">Sign in</button>${bk}`;
  const row=(m,t,s)=>`<button class="li" data-a="lm" data-id="${m}"><span class="g"><b>${t}</b>${s?`<small>${s}</small>`:''}</span><span class="sub">›</span></button>`;
- return `<h1 style="margin-top:2rem">Home Base</h1><h2>I’m the person</h2><div class="grp">${row('new','Create an account','No caregiver needed')}${row('sin','Sign in','')}</div><h2>I’m a caregiver</h2><div class="grp">${row('cgin','Sign in with a Care Code','')}</div>`}
+ return `<h1 style="margin-top:2rem">Home Base</h1><h2>I’m the person</h2><div class="grp">${row('new','Create an account','No caregiver needed')}${row('sin','Sign in','')}</div><h2>I’m a caregiver</h2><div class="grp">${row('cgin','Sign in with a Care Code','')}</div><p class="fine">${esc(PRIV_SHORT)}</p>`}
 
 /* ---------- v2: simple home, guided tasks, roles ---------- */
 const canAdmin=()=>{if(!ses)return false;if(ses.role==='patient')return true;const m=S.caregivers.find(x=>x.name===ses.name);return(m?m.role||'admin':ses.cr||'admin')==='admin'};
@@ -168,6 +169,15 @@ const hlp=()=>S.help||(S.help=[]);
 const HK={help:'asked for help',task:'asked for help with a task',med:'asked for help with medicine'};
 const TPL=[['Brush my teeth','Morning',['Pick up your toothbrush','Put a little toothpaste on it','Turn on the water','Brush your teeth gently, front and back','Spit and rinse your mouth','Put your toothbrush away'],0],['Wash my hands','Morning',['Turn on the water','Wet your hands','Rub soap on your hands','Rub for 20 seconds','Rinse the soap off','Dry your hands with a towel'],0],['Get dressed','Morning',['Choose your clothes for today','Put on your shirt','Put on your pants or skirt','Put on your socks and shoes','All done. Well done.'],0],['Get ready for bed','Evening',['Put on your pajamas','Brush your teeth','Use the bathroom','Get into bed','Turn off the light'],0],['Make a simple snack','Afternoon',['Ask your helper to join you','Wash your hands','Choose something to eat','Your helper gets it ready with you','Sit down and enjoy it'],1]];
 const introP=p=>'This is '+p.name+'. '+(p.rel?p.rel+'. ':'')+p.bits.slice(0,3).join('. ')+'.';
+const PRIV='What is saved: names, photos, medicines, notes, the journal and, only if you tap send, a location. It is kept in this browser on this device and is not encrypted. If you add a caregiver, the plan is also kept in this app’s shared database, and anyone with the Care Code could read it. This is a prototype: do not store anything you would not want others to see, and only add photos of people who agree.';
+const PRIV_SHORT='Your information stays on this device unless you add a caregiver. This is a prototype and is not encrypted, so avoid very sensitive details.';
+function exportObj(){const o=JSON.parse(JSON.stringify(S));['pin','tc','tl','ls','pref'].forEach(k=>delete o[k]);return{app:'Home Base',exported:new Date().toISOString(),careCode:ses.code,data:o}}
+const exportText=()=>JSON.stringify(exportObj(),null,2);
+function dl(){try{const b=new Blob([exportText()],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='home-base-data.json';document.body.appendChild(a);a.click();a.remove();hmsg='Download started. If nothing happened, use Copy as text.'}catch(e){hmsg='Could not download here. Use Copy as text.'}}
+async function wipe(){const code=ses&&ses.code;try{if(ses.role==='patient'&&DB){await cdoc().delete();await ldoc().delete()}}catch(e){}
+ try{localStorage.removeItem('hb3-ses');if(code)localStorage.removeItem('hb3-'+code)}catch(e){}
+ ses=null;S=null;cg=false;att=false;lm='home';sh=null;gt=null;cf=null;view='today';hmsg='';try{speechSynthesis.cancel()}catch(e){}render()}
+function privacySec(){return `<h2>Privacy and my data</h2><div class="card"><p>${esc(PRIV)}</p></div><div class="row" style="margin:.4rem .3rem"><button class="pill alt" data-a="export">Download my data</button><button class="pill alt" data-a="copydata">Copy as text</button><button class="pill dng" data-a="wipe">${cf==='wipe'?'Really delete? Tap again':(ses.role==='patient'?'Delete everything':'Remove from this device')}</button></div>${hmsg?`<p class="sub" style="margin:.3rem .4rem">${esc(hmsg)}</p>`:''}<p class="fine">${ses.role==='patient'?'Delete everything removes the plan from this device and from the shared database, so caregivers lose access.':'This removes the copy on this device only.'}</p>`}
 const syncTxt=()=>DB?(S.ls?'Last synced '+fts(S.ls):'Waiting to sync'):'On this device only (not syncing)';
 function nextUp(){const dm=doses().find(x=>{const s=stat(x);return s==='due'||s==='missed'});if(dm)return{k:'med',x:dm};const p=daypart();for(const s of[p,...slots.filter(z=>z!==p)]){const t=S.tasks.find(t=>t.slot===s&&!isDone(t.id));if(t)return{k:'task',x:t}}return null}
 function vHome(){
@@ -201,7 +211,7 @@ function vCare(){
  h+=`<h2>Daily tasks</h2><div class="grp">${S.tasks.map(t=>`<div class="li"><span class="g">${esc(t.text)}<small>${t.slot}${t.steps&&t.steps.length?', '+t.steps.length+' steps':''}${t.sup?', helper needed':''}</small></span>${rm('deltask',t.id)}</div>`).join('')}</div><div class="form"><input id="nt" placeholder="New task"><label for="ns">Part of day</label><select id="ns">${slots.map(s=>`<option>${s}</option>`).join('')}</select><label for="tsp">Steps, one per line (optional)</label><textarea id="tsp" rows="4"></textarea><label for="tsu">Needs a helper nearby (hot, sharp, bathing)?</label><select id="tsu"><option value="0">No</option><option value="1">Yes</option></select><div class="row"><button class="pill" data-a="addtask">Add task</button></div></div><h2>Quick add</h2><div class="row" style="margin:0 .3rem">${TPL.map((t,i)=>`<button class="pill alt sm" data-a="tpl" data-id="${i}">${esc(t[0])}${t[3]?' (helper)':''}</button>`).join('')}</div>`;
  if(ses.role==='patient')h+=`<h2>Caregivers</h2><div class="grp">${S.caregivers.map(c=>`<div class="li"><span class="g"><b>${esc(c.name)}</b><small>${esc(c.contact)}, ${(c.role||'admin')==='admin'?'administrator':'content editor'}</small></span>${rm('delcg',c.id)}</div>`).join('')}<div class="li"><span class="g">Care Code<small style="font-size:1.6rem;font-weight:700;color:var(--ink);letter-spacing:.12em">${esc(ses.code)}</small></span></div></div><div class="form"><label for="cn">Caregiver’s name</label><input id="cn"><label for="cm">Their phone or email</label><input id="cm"><label for="cr">Role</label><select id="cr"><option value="editor">Content editor: photos, notes, routines</option><option value="admin">Administrator: also medicines and settings</option></select><div class="row"><button class="pill" data-a="addcg">Add caregiver</button></div></div><p class="sub" style="font-size:.95rem;margin:.5rem .4rem">Give your caregiver the Care Code. They sign in with it and the phone or email you entered.${DB?'':' Syncing is not available in this view, so caregivers cannot connect yet.'}</p>`;
  if(adm)h+=`<h2>Settings</h2><div class="form"><label for="hn">First name</label><input id="hn" value="${esc(S.me.name)}"><label for="ha">Home address</label><input id="ha" value="${esc(S.me.home)}"><label for="hc">Emergency contact</label><input id="hc" value="${esc(S.contact.name)}"><label for="hp">Their phone number</label><input id="hp" type="tel" value="${esc(S.contact.phone)}">${ses.role==='patient'?`<label for="pn">Settings PIN</label><input id="pn" inputmode="numeric" maxlength="4" value="${esc(S.pin)}">`:''}<div class="row"><button class="pill" data-a="savehelp">Save settings</button></div></div>`;
- h+=`<div class="row" style="margin:1rem .3rem"><button class="pill dng" data-a="out">${cf==='out'?'Sure?':'Sign out'}</button></div>`;
+ h+=privacySec()+`<div class="row" style="margin:1rem .3rem"><button class="pill dng" data-a="out">${cf==='out'?'Sure?':'Sign out'}</button></div>`;
  return h}
 
 function vMeds(){
@@ -225,7 +235,7 @@ function vPeople(){
  S.people.forEach(p=>{h+=`<button class="li" data-a="person" data-id="${p.id}">${faceH(p)}<span class="g"><b>${esc(p.name)}</b><small>${esc(p.rel)}</small></span><span class="sub">›</span></button>`});
  if(!S.people.length)h+='<div class="li sub">No one added yet.</div>';
  h+='</div>';
- if(cg)h+=`<div class="form"><h2 style="margin-left:0">Add a person</h2><input id="pnm" placeholder="Name"><label for="prl">Who they are to me</label><input id="prl" placeholder="My son"><label for="pbt">Details, one per line</label><textarea id="pbt" rows="4"></textarea><label for="pf">Photo of their face</label><input id="pf" type="file" accept="image/*"><div class="row"><button class="pill" data-a="addperson">Add person</button></div></div><div class="grp">${S.people.map(p=>`<div class="li"><span class="g">${esc(p.name)}</span>${rm('delperson',p.id)}</div>`).join('')}</div>`;
+ if(cg)h+=`<div class="form"><h2 style="margin-left:0">Add a person</h2><input id="pnm" placeholder="Name"><label for="prl">Who they are to me</label><input id="prl" placeholder="My son"><label for="pbt">Details, one per line</label><textarea id="pbt" rows="4"></textarea><label style="display:flex;gap:.6rem;align-items:center;color:var(--ink);font-size:1rem"><input type="checkbox" id="pcon" style="width:auto;min-height:0"> This person is OK with their photo and details being kept here</label><label for="pf">Photo of their face</label><input id="pf" type="file" accept="image/*"><div class="row"><button class="pill" data-a="addperson">Add person</button></div></div><div class="grp">${S.people.map(p=>`<div class="li"><span class="g">${esc(p.name)}<small>${p.consent?'Consent confirmed':'Consent not confirmed'}</small></span>${rm('delperson',p.id)}</div>`).join('')}</div>`;
  return h}
 
 function vMe(){
@@ -284,6 +294,9 @@ async function load(code){if(!DB){err='Syncing is not available in this view, so
 document.addEventListener('click',async e=>{
  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=b.dataset.id;let W=null;
  if(a==='lm'){lm=id;err=''}
+ else if(a==='export'){dl()}
+ else if(a==='copydata'){try{await navigator.clipboard.writeText(exportText());hmsg='Copied. Paste it somewhere safe.'}catch(e){hmsg='Could not copy here. Try Download my data.'}}
+ else if(a==='wipe'){if(twice('wipe')){await wipe();return}}
  else if(a==='task'){const t=S.tasks.find(x=>x.id===id);if(t&&t.steps&&t.steps.length){gt={id,i:0,ok:!t.sup};sh={t:'task'};hmsg='';if(!t.sup)say(t.steps[0])}else{view='today';sh=null}}
  else if(a==='thelper'){gt.ok=true;const t=S.tasks.find(x=>x.id===gt.id);if(t)say(t.steps[0])}
  else if(a==='tnext'){const t=S.tasks.find(x=>x.id===gt.id);if(gt.i<t.steps.length-1){gt.i++;hmsg='';say(t.steps[gt.i])}else{if(S.done.d!==dstr())S.done={d:dstr(),ids:[]};if(!S.done.ids.includes(t.id))S.done.ids.push(t.id);sh=null;gt=null;W='l'}}
@@ -325,7 +338,7 @@ document.addEventListener('click',async e=>{
  else if(a==='delcg'){if(twice(id)){S.caregivers=S.caregivers.filter(x=>x.id!==id);W='c'}}
  else if(a==='addmed'){const n=val('mn').trim(),ts=(val('mt').match(/\d{1,2}:\d{2}/g)||[]).map(t=>t.padStart(5,'0'));if(n&&ts.length){S.meds.push({id:uid(),name:n,dose:val('md').trim(),times:ts});W='c'}}
  else if(a==='delmed'){if(twice(id)){S.meds=S.meds.filter(m=>m.id!==id);W='c'}}
- else if(a==='addperson'){const n=val('pnm').trim();if(n){const f=$('pf').files[0];S.people.push({id:uid(),name:n,rel:val('prl').trim(),bits:val('pbt').split('\n').map(s=>s.trim()).filter(Boolean).slice(0,8),photo:f?await shrink(f):''});W='c'}}
+ else if(a==='addperson'){const n=val('pnm').trim();if(n){const f=$('pf').files[0];S.people.push({id:uid(),name:n,rel:val('prl').trim(),bits:val('pbt').split('\n').map(s=>s.trim()).filter(Boolean).slice(0,8),photo:f?await shrink(f):'',consent:!!($('pcon')&&$('pcon').checked),cdate:Date.now()});W='c'}}
  else if(a==='delperson'){if(twice(id)){S.people=S.people.filter(p=>p.id!==id);W='c'}}
  else if(a==='addfact'){const q=val('fq').trim(),an=val('fa').trim();if(q&&an&&S.me.facts.length<8){S.me.facts.push({q,a:an});W='c'}}
  else if(a==='delfact'){if(twice(id)){S.me.facts.splice(+id.slice(1),1);W='c'}}
