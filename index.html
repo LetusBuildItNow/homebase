@@ -6,7 +6,7 @@
 <meta name="claude:search" content="A calm, large-print daily companion for people with Alzheimer’s or memory loss, styled like an iPhone app. Separate sign-in for the person and for caregivers, like school apps with student and teacher logins. Features: a simple home with a next-step card, guided one-step-at-a-time tasks with a helper flag, spoken family introductions, medication acknowledgement and alarms, text and voice settings, caregiver roles, data export and delete tools, daily routine checklist, medication alarms and log, People page with faces inside floating 3D thought bubbles, Who I Am page, journal, appointments, caregiver notes, Help screen with way home and location sharing, and a caregiver dashboard.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f2f2f7;--card:#fff;--ink:#000;--mute:#6c6c70;--sep:#d8d8dc;--blue:#007aff;--green:#34c759;--orange:#ff9500;--red:#ff3b30;--bar:rgba(249,249,249,.82);--b1:#fff;--b2:#e9ecf1;--bt:#1c1c1e;--hi:rgba(255,255,255,.95);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
 :root:not([data-theme="light"]){color-scheme:light}
@@ -73,39 +73,53 @@ nav button[aria-current="page"]{color:var(--blue)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <style id="skin">
-/* Skin: warm, high-contrast, chunky and tactile (not the iPhone look) */
-:root{--bg:#EEF4F1;--card:#fff;--ink:#16303B;--mute:#4F6772;--sep:#C3D3CC;--blue:#1F6FB5;--green:#237A4B;--orange:#F0A21A;--red:#C8372D;--purple:#7A4FB5;--bar:#fff;--b1:#fff;--b2:#E6EDEA;--bt:#16303B;--hi:rgba(255,255,255,.95)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0E1B22;--card:#172A33;--ink:#F1F6F4;--mute:#9FB6BE;--sep:#2B4350;--blue:#6FB3F2;--green:#5FD08E;--orange:#F5B84A;--red:#FF8C80;--purple:#B79AF0;--bar:#172A33;--b1:#3A5260;--b2:#22363F;--bt:#F1F6F4;--hi:rgba(255,255,255,.16)}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#0E1B22;--card:#172A33;--ink:#F1F6F4;--mute:#9FB6BE;--sep:#2B4350;--blue:#6FB3F2;--green:#5FD08E;--orange:#F5B84A;--red:#FF8C80;--purple:#B79AF0;--bar:#172A33;--b1:#3A5260;--b2:#22363F;--bt:#F1F6F4;--hi:rgba(255,255,255,.16)}
-body{font-family:"Atkinson Hyperlegible",system-ui,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;font-weight:400;letter-spacing:0;line-height:1.45}
-h1{font-weight:700;letter-spacing:-.01em;font-size:2.4rem}
-h2{font-size:.95rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:1.6rem .3rem .5rem}
-.grp,.card,.hero,.next,.form,.note{border:2px solid var(--sep);border-radius:18px;box-shadow:none}
-.note{border-color:var(--blue)}
-.next{border-left:8px solid var(--blue)}
-.li{border-bottom:2px solid var(--sep)}
-.pill{border-radius:14px;font-weight:700;border:0;border-bottom:4px solid rgba(0,0,0,.28);color:#fff;transition:transform .08s}
-.pill.alt{background:var(--card);color:var(--blue);border:2px solid var(--blue);border-bottom-width:4px}
-.pill.dng{background:var(--card);color:var(--red);border:2px solid var(--red);border-bottom-width:4px}
-button:active,.pill:active{transform:translateY(3px)}
+/* Skin: calm, clinical, restrained. Single blue accent, thin rules, no gloss. */
+:root{--bg:#F4F7F9;--card:#fff;--ink:#16293A;--mute:#566878;--sep:#D5DEE5;--blue:#0F5F8F;--green:#1E7B4F;--orange:#B26A00;--red:#B3261E;--purple:#0F5F8F;--bar:#fff;--b1:#fff;--b2:#E9EFF3;--bt:#16293A;--hi:rgba(255,255,255,.95)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0F1A24;--card:#16232E;--ink:#E8EEF3;--mute:#9DB0BE;--sep:#2A3B49;--blue:#5AA9E6;--green:#4CC38A;--orange:#E3A53B;--red:#F08A80;--purple:#A99AE6;--bar:#16232E;--b1:#34495A;--b2:#202F3B;--bt:#E8EEF3;--hi:rgba(255,255,255,.14)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0F1A24;--card:#16232E;--ink:#E8EEF3;--mute:#9DB0BE;--sep:#2A3B49;--blue:#5AA9E6;--green:#4CC38A;--orange:#E3A53B;--red:#F08A80;--purple:#A99AE6;--bar:#16232E;--b1:#34495A;--b2:#202F3B;--bt:#E8EEF3;--hi:rgba(255,255,255,.14)}
+body{font-family:"IBM Plex Sans",system-ui,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;font-weight:400;letter-spacing:0;line-height:1.5;font-size:1.1rem}
+h1{font-weight:600;letter-spacing:-.015em;font-size:2rem;margin:1rem 0 .15rem}
+h2{font-size:.9rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin:1.7rem .2rem .5rem}
+.grp,.card,.hero,.next,.form,.note{border:1px solid var(--sep);border-radius:12px;box-shadow:none}
+.grp,.card,.hero,.next,.form{background:var(--card)}
+.note{background:color-mix(in srgb,var(--blue) 7%,var(--card));border-color:color-mix(in srgb,var(--blue) 35%,var(--sep))}
+.next{border-left:4px solid var(--blue)}
+.next small{color:var(--blue);font-weight:600;letter-spacing:.07em}
+.li{border-bottom:1px solid var(--sep)}
+.pill{border-radius:10px;font-weight:600;border:1px solid var(--blue);border-bottom-width:1px;color:#fff;background:var(--blue);transition:background .15s,transform .05s;min-height:3rem}
+.pill.alt{background:var(--card);color:var(--blue);border:1px solid color-mix(in srgb,var(--blue) 55%,var(--sep))}
+.pill.dng{background:var(--card);color:var(--red);border:1px solid color-mix(in srgb,var(--red) 55%,var(--sep))}
+.pill.red{background:var(--red);border-color:var(--red);color:#fff}
+.pill.sm{min-height:2.4rem;font-size:.95rem}
+button:active,.pill:active{transform:translateY(1px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pill:not(.alt):not(.dng){color:#0B1A22}}
 :root[data-theme="dark"] .pill:not(.alt):not(.dng){color:#0B1A22}
-.tile{background:color-mix(in srgb,var(--c) 20%,var(--card));border:3px solid var(--c);border-bottom-width:7px;border-radius:22px;color:var(--ink);font-weight:700}
-.tile:active{transform:translateY(4px)}
-.chk{width:2.4rem;height:2.4rem;border-radius:10px;border:3px solid var(--ink);color:#fff}
+.tiles{gap:.7rem}
+.tile{background:var(--card);border:1px solid var(--sep);border-bottom-width:1px;border-radius:12px;color:var(--ink);font-size:1.15rem;font-weight:600;align-items:flex-start;justify-content:space-between;text-align:left;padding:1rem;min-height:7.5rem}
+.tile:active{transform:translateY(1px)}
+.tile span{font-size:inherit}
+.tile .ti{width:2.8rem;height:2.8rem;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--blue) 11%,transparent);color:var(--blue)}
+.tile svg{width:1.6rem;height:1.6rem;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.chk{width:2.2rem;height:2.2rem;border-radius:8px;border:2px solid var(--mute);color:#fff}
 .done .chk{background:var(--green);border-color:var(--green)}
-.bar{height:.8rem;border:2px solid var(--sep);background:var(--card)}
+.bar{height:.5rem;border:0;background:var(--sep)}
+.bar i{background:var(--blue)}
+.tag{border-radius:6px;font-weight:600;font-size:.88rem}
 .face{background:var(--blue);color:#fff}
-.banner{border:2px solid var(--ink);color:#1b1300;font-weight:700}
-input,select,textarea{background:var(--bg);border:2px solid var(--sep);border-radius:12px}
-input:focus,select:focus,textarea:focus{border-color:var(--blue);outline:0}
-.moods button{border-radius:14px}
-.sheet{border-radius:24px 24px 0 0;border-top:3px solid var(--sep)}
-nav{background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none;border-top:3px solid var(--sep)}
-nav button{font-size:.85rem;font-weight:700;border-radius:14px;margin:0 .15rem}
-nav button[aria-current="page"]{color:var(--blue);background:color-mix(in srgb,var(--blue) 16%,transparent)}
-nav svg{stroke-width:2.2}
-.fine{font-size:.85rem;color:var(--mute);margin:1rem .3rem}
+.banner{background:color-mix(in srgb,var(--orange) 13%,var(--card));border:1px solid color-mix(in srgb,var(--orange) 55%,var(--sep));border-left:4px solid var(--orange);color:var(--ink);font-weight:500;border-radius:10px}
+input,select,textarea{background:var(--card);border:1px solid var(--sep);border-radius:8px}
+.form input,.form select,.form textarea{background:var(--bg)}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);outline:2px solid color-mix(in srgb,var(--blue) 30%,transparent);outline-offset:0}
+.moods button{border-radius:10px;font-size:1rem;font-weight:600;min-height:3rem;border:1px solid var(--sep);background:var(--bg)}
+.moods button[aria-pressed="true"]{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 12%,var(--card));color:var(--blue)}
+.sheet{border-radius:16px 16px 0 0;border-top:1px solid var(--sep)}
+.step{font-weight:600}
+nav{background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none;border-top:1px solid var(--sep)}
+nav button{font-size:.8rem;font-weight:500;border-radius:0;margin:0}
+nav button[aria-current="page"]{color:var(--blue);background:none;font-weight:600;box-shadow:inset 0 3px 0 var(--blue)}
+nav svg{stroke-width:1.9}
+.bb{font-size:1rem}
+.fine{font-size:.85rem;color:var(--mute);margin:1rem .2rem}
 </style>
 </head>
 <body>
@@ -123,7 +137,7 @@ const fts=ts=>new Date(ts).toLocaleTimeString([],{hour:'numeric',minute:'2-digit
 const nowm=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
 const nc=s=>{s=String(s).trim().toLowerCase();return s.includes('@')?s:s.replace(/\D/g,'')};
 const CF=['me','contact','pin','people','tasks','meds','events','caregivers','note'],LV=['done','log','journal','loc','help'];
-let DB=null,ses=null,S=null,cg=false,view='today',sh=null,cf=null,mood='😊',lm='home',err='',lmsg='',att=false,gt=null,hmsg='';const shown={},snooze={};
+let DB=null,ses=null,S=null,cg=false,view='today',sh=null,cf=null,mood='Good',lm='home',err='',lmsg='',att=false,gt=null,hmsg='';const shown={},snooze={};
 try{ses=JSON.parse(localStorage.getItem('hb3-ses')||'null');if(ses)S=JSON.parse(localStorage.getItem('hb3-'+ses.code)||'null')}catch(e){}
 if(!S)ses=null;else{cg=ses.role==='caregiver';S.pref=Object.assign({size:1,rate:.85},S.pref);if(ses.role==='patient')view='home'}
 const persist=()=>{try{if(ses)localStorage.setItem('hb3-'+ses.code,JSON.stringify(S))}catch(e){}};
@@ -167,7 +181,7 @@ function vLogin(){
 const canAdmin=()=>{if(!ses)return false;if(ses.role==='patient')return true;const m=S.caregivers.find(x=>x.name===ses.name);return(m?m.role||'admin':ses.cr||'admin')==='admin'};
 const hlp=()=>S.help||(S.help=[]);
 const HK={help:'asked for help',task:'asked for help with a task',med:'asked for help with medicine'};
-const TPL=[['Brush my teeth','Morning',['Pick up your toothbrush','Put a little toothpaste on it','Turn on the water','Brush your teeth gently, front and back','Spit and rinse your mouth','Put your toothbrush away'],0],['Wash my hands','Morning',['Turn on the water','Wet your hands','Rub soap on your hands','Rub for 20 seconds','Rinse the soap off','Dry your hands with a towel'],0],['Get dressed','Morning',['Choose your clothes for today','Put on your shirt','Put on your pants or skirt','Put on your socks and shoes','All done. Well done.'],0],['Get ready for bed','Evening',['Put on your pajamas','Brush your teeth','Use the bathroom','Get into bed','Turn off the light'],0],['Make a simple snack','Afternoon',['Ask your helper to join you','Wash your hands','Choose something to eat','Your helper gets it ready with you','Sit down and enjoy it'],1]];
+const TPL=[['Brush my teeth','Morning',['Pick up your toothbrush','Put a little toothpaste on it','Turn on the water','Brush your teeth gently, front and back','Spit and rinse your mouth','Put your toothbrush away'],0],['Wash my hands','Morning',['Turn on the water','Wet your hands','Rub soap on your hands','Rub for 20 seconds','Rinse the soap off','Dry your hands with a towel'],0],['Get dressed','Morning',['Choose your clothes for today','Put on your shirt','Put on your pants or skirt','Put on your socks and shoes','All done.'],0],['Get ready for bed','Evening',['Put on your pajamas','Brush your teeth','Use the bathroom','Get into bed','Turn off the light'],0],['Make a simple snack','Afternoon',['Ask your helper to join you','Wash your hands','Choose something to eat','Your helper gets it ready with you','Sit down and enjoy it'],1]];
 const introP=p=>'This is '+p.name+'. '+(p.rel?p.rel+'. ':'')+p.bits.slice(0,3).join('. ')+'.';
 const PRIV='What is saved: names, photos, medicines, notes, the journal and, only if you tap send, a location. It is kept in this browser on this device and is not encrypted. If you add a caregiver, the plan is also kept in this app’s shared database, and anyone with the Care Code could read it. This is a prototype: do not store anything you would not want others to see, and only add photos of people who agree.';
 const PRIV_SHORT='Your information stays on this device unless you add a caregiver. This is a prototype and is not encrypted, so avoid very sensitive details.';
@@ -178,6 +192,8 @@ async function wipe(){const code=ses&&ses.code;try{if(ses.role==='patient'&&DB){
  try{localStorage.removeItem('hb3-ses');if(code)localStorage.removeItem('hb3-'+code)}catch(e){}
  ses=null;S=null;cg=false;att=false;lm='home';sh=null;gt=null;cf=null;view='today';hmsg='';try{speechSynthesis.cancel()}catch(e){}render()}
 function privacySec(){return `<h2>Privacy and my data</h2><div class="card"><p>${esc(PRIV)}</p></div><div class="row" style="margin:.4rem .3rem"><button class="pill alt" data-a="export">Download my data</button><button class="pill alt" data-a="copydata">Copy as text</button><button class="pill dng" data-a="wipe">${cf==='wipe'?'Really delete? Tap again':(ses.role==='patient'?'Delete everything':'Remove from this device')}</button></div>${hmsg?`<p class="sub" style="margin:.3rem .4rem">${esc(hmsg)}</p>`:''}<p class="fine">${ses.role==='patient'?'Delete everything removes the plan from this device and from the shared database, so caregivers lose access.':'This removes the copy on this device only.'}</p>`}
+const TI={people:`<path d="M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M17 10.5a2.5 2.5 0 100-5M17 14c2.6 0 4.5 1.8 4.5 4.5"/>`,today:`<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M9 15l2 2 4-4"/>`,meds:`<rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-45 12 12)"/><path d="M9.5 9.5l5 5"/>`,me:`<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 9"/>`};
+const mdl=m=>({'😊':'Good','😐':'Okay','😟':'Low'}[m]||m);
 const syncTxt=()=>DB?(S.ls?'Last synced '+fts(S.ls):'Waiting to sync'):'On this device only (not syncing)';
 function nextUp(){const dm=doses().find(x=>{const s=stat(x);return s==='due'||s==='missed'});if(dm)return{k:'med',x:dm};const p=daypart();for(const s of[p,...slots.filter(z=>z!==p)]){const t=S.tasks.find(t=>t.slot===s&&!isDone(t.id));if(t)return{k:'task',x:t}}return null}
 function vHome(){
@@ -185,8 +201,8 @@ function vHome(){
  let h=`<h1>${d.toLocaleDateString('en-US',{weekday:'long'})}</h1><p class="sub">${d.toLocaleDateString('en-US',{month:'long',day:'numeric'})}, ${daypart().toLowerCase()}</p>`;
  if(S.note&&S.note.text)h+=`<div class="note"><small class="sub">${esc(S.note.from)}</small><p>${esc(S.note.text)}</p></div>`;
  if(n){const m=n.k==='med',t=n.x;h+=`<div class="next"><small class="sub">Next</small><p class="big">${m?'Time for '+esc(t.m.name):esc(t.text)}</p>${m?`<p class="sub">${esc(t.m.dose)}</p>`:''}<button class="pill wide" data-a="${m?'tab':'task'}" data-id="${m?'meds':t.id}">${m?'Open my medicine':(t.steps&&t.steps.length?'Show me how':'Open my day')}</button></div>`}
- else h+='<div class="next"><small class="sub">Next</small><p class="big">Nothing else for now. Enjoy your day.</p></div>';
- h+=`<div class="tiles">${[['people','👨‍👩‍👧','My Family','--blue'],['today','☀️','My Day','--green'],['meds','💊','My Medicine','--orange'],['me','🖼️','My Memories','--purple']].map(([v,e,l,c])=>`<button class="tile" style="--c:var(${c})" data-a="tab" data-id="${v}"><span>${e}</span>${l}</button>`).join('')}</div><button class="pill red wide" data-a="help">📞 Call for Help</button><p class="fine">${syncTxt()}</p>`;
+ else h+='<div class="next"><small class="sub">Next</small><p class="big">Nothing else is scheduled right now.</p></div>';
+ h+=`<div class="tiles">${[['people','My Family'],['today','My Day'],['meds','My Medicine'],['me','My Memories']].map(([v,l])=>`<button class="tile" data-a="tab" data-id="${v}"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true">${TI[v]}</svg></span>${l}</button>`).join('')}</div><button class="pill red wide" data-a="help"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:1.3rem;height:1.3rem;margin-right:.5rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>Call for help</button><p class="fine">${syncTxt()}</p>`;
  return h}
 function vDay(){
  const d=new Date(),T=S.tasks,dn=T.filter(t=>isDone(t.id)).length;
@@ -205,7 +221,7 @@ function vCare(){
  for(let i=6;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);const n=Object.keys(S.log[dstr(x)]||{}).length,p=ds.length?Math.min(100,n/ds.length*100):0;wk+=`<span style="display:inline-block;width:1.6rem;height:${.5+p/50}rem;margin-right:.3rem;border-radius:.4rem;background:${p>=100?'var(--green)':p?'var(--orange)':'var(--sep)'};vertical-align:bottom"></span>`}
  let h=`<h1>${esc(S.me.name)}</h1><p class="sub">Care dashboard${ses.role==='caregiver'?', signed in as '+esc(ses.name)+' ('+(adm?'administrator':'content editor')+')':''}</p>`;
  if(hp)h+=`<div class="banner">${esc(S.me.name)} ${HK[hp.k]||'asked for help'} at ${fts(hp.ts)}, ${new Date(hp.ts).toLocaleDateString('en-US',{month:'short',day:'numeric'})}</div>`;
- h+=`<div class="grp"><div class="li"><span class="g">Medicines today<small>${tk} of ${ds.length} acknowledged${ms.length?', still to do: '+esc(ms.map(x=>x.m.name+' '+f12(x.t)).join(', ')):''}</small><small>Acknowledged means the person tapped Taken. It does not prove the medicine was taken.</small></span></div><div class="li"><span class="g">Last 7 days<small style="margin-top:.4rem">${wk}</small></span></div><div class="li"><span class="g">Last location<small>${L?`<a href="https://maps.apple.com/?ll=${Number(L.lat)},${Number(L.lng)}&q=${encodeURIComponent(S.me.name)}" target="_blank" rel="noopener" style="color:var(--blue)">${fts(L.ts)}, ${new Date(L.ts).toLocaleDateString('en-US',{month:'short',day:'numeric'})}</a>`:'Not shared yet'}</small></span></div><div class="li"><span class="g">Latest journal<small>${j?`${j.mood} ${esc(j.text.slice(0,80))}`:'None yet'}</small></span></div><div class="li"><span class="g">Sync<small>${syncTxt()}</small></span></div></div>`;
+ h+=`<div class="grp"><div class="li"><span class="g">Medicines today<small>${tk} of ${ds.length} acknowledged${ms.length?', still to do: '+esc(ms.map(x=>x.m.name+' '+f12(x.t)).join(', ')):''}</small><small>Acknowledged means the person tapped Taken. It does not prove the medicine was taken.</small></span></div><div class="li"><span class="g">Last 7 days<small style="margin-top:.4rem">${wk}</small></span></div><div class="li"><span class="g">Last location<small>${L?`<a href="https://maps.apple.com/?ll=${Number(L.lat)},${Number(L.lng)}&q=${encodeURIComponent(S.me.name)}" target="_blank" rel="noopener" style="color:var(--blue)">${fts(L.ts)}, ${new Date(L.ts).toLocaleDateString('en-US',{month:'short',day:'numeric'})}</a>`:'Not shared yet'}</small></span></div><div class="li"><span class="g">Latest journal<small>${j?`${esc(mdl(j.mood))}: ${esc(j.text.slice(0,80))}`:'None yet'}</small></span></div><div class="li"><span class="g">Sync<small>${syncTxt()}</small></span></div></div>`;
  h+=`<h2>Send a note</h2><div class="form"><input id="nn" placeholder="Shows on ${esc(S.me.name)}’s home screen" value="${esc(S.note?S.note.text:'')}"><div class="row"><button class="pill" data-a="note">Send</button>${S.note?'<button class="pill alt" data-a="clrnote">Clear</button>':''}</div></div>`;
  h+=`<h2>Appointments</h2><div class="grp">${S.events.map(e=>`<div class="li"><span class="g"><b>${esc(e.text)}</b><small>${esc(e.date)}${e.time?' '+f12(e.time):''}</small></span>${rm('delev',e.id)}</div>`).join('')}</div><div class="form"><input id="et" placeholder="Doctor visit"><label for="ed">Date</label><input id="ed" type="date"><label for="em">Time (optional)</label><input id="em" type="time"><div class="row"><button class="pill" data-a="addev">Add</button></div></div>`;
  h+=`<h2>Daily tasks</h2><div class="grp">${S.tasks.map(t=>`<div class="li"><span class="g">${esc(t.text)}<small>${t.slot}${t.steps&&t.steps.length?', '+t.steps.length+' steps':''}${t.sup?', helper needed':''}</small></span>${rm('deltask',t.id)}</div>`).join('')}</div><div class="form"><input id="nt" placeholder="New task"><label for="ns">Part of day</label><select id="ns">${slots.map(s=>`<option>${s}</option>`).join('')}</select><label for="tsp">Steps, one per line (optional)</label><textarea id="tsp" rows="4"></textarea><label for="tsu">Needs a helper nearby (hot, sharp, bathing)?</label><select id="tsu"><option value="0">No</option><option value="1">Yes</option></select><div class="row"><button class="pill" data-a="addtask">Add task</button></div></div><h2>Quick add</h2><div class="row" style="margin:0 .3rem">${TPL.map((t,i)=>`<button class="pill alt sm" data-a="tpl" data-id="${i}">${esc(t[0])}${t[3]?' (helper)':''}</button>`).join('')}</div>`;
@@ -242,28 +258,28 @@ function vMe(){
  const pv=ses.role==='patient'&&!cg;
  let h=`<h1>${pv?'My memories':'Who I am'}</h1>`+editBar();
  h+=S.me.facts.length?bubbles(S.me.facts.map(f=>({l:f.q,t:f.a})),`${faceH(null,S.me.name)}<b>${esc(S.me.name)}</b>`):`<div class="grp"><div class="li sub">Nothing added yet.</div></div>`;
- if(pv&&S.me.facts.length)h+=`<button class="pill alt wide" data-a="sayme">🔊 Hear this</button>`;
+ if(pv&&S.me.facts.length)h+=`<button class="pill alt wide" data-a="sayme">Hear this</button>`;
  if(cg)h+=`<div class="grp">${S.me.facts.map((f,i)=>`<div class="li"><span class="g"><small>${esc(f.q)}</small>${esc(f.a)}</span>${rm('delfact','f'+i)}</div>`).join('')}</div><div class="form"><label for="fq">Starts with</label><input id="fq" placeholder="My favorite food is"><label for="fa">Answer</label><input id="fa"><div class="row"><button class="pill" data-a="addfact">Add fact</button></div></div>`;
  if(pv)h+='<h2>My journal</h2>'+jBody();
  return h}
 
 function jBody(){
  let h='';
- if(ses.role==='patient')h+=`<div class="form"><label>How am I feeling?</label><div class="moods">${['😊','😐','😟'].map(m=>`<button data-a="mood" data-id="${m}" aria-pressed="${m===mood}" aria-label="${m}">${m}</button>`).join('')}</div><label for="jt">What did I do today? Who did I see?</label><textarea id="jt" rows="4"></textarea><div class="row"><button class="pill wide" data-a="addj">Save entry</button></div></div>`;
- if(S.journal.length)h+='<h2>Past days</h2><div class="grp">'+S.journal.map(j=>`<div class="li" style="align-items:flex-start"><span style="font-size:1.8rem">${j.mood}</span><span class="g"><small>${new Date(j.ts).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}, ${fts(j.ts)}</small>${esc(j.text)}</span></div>`).join('')+'</div>';
+ if(ses.role==='patient')h+=`<div class="form"><label>How am I feeling?</label><div class="moods">${['Good','Okay','Low'].map(m=>`<button data-a="mood" data-id="${m}" aria-pressed="${m===mood}" aria-label="${m}">${m}</button>`).join('')}</div><label for="jt">What did I do today? Who did I see?</label><textarea id="jt" rows="4"></textarea><div class="row"><button class="pill wide" data-a="addj">Save entry</button></div></div>`;
+ if(S.journal.length)h+='<h2>Past days</h2><div class="grp">'+S.journal.map(j=>`<div class="li" style="align-items:flex-start"><span class="tag t-upcoming" style="align-self:flex-start">${esc(mdl(j.mood))}</span><span class="g"><small>${new Date(j.ts).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}, ${fts(j.ts)}</small>${esc(j.text)}</span></div>`).join('')+'</div>';
  return h}
 function vJournal(){return '<h1>My journal</h1>'+jBody()}
 
 function sheet(){
  if(!sh)return'';let b='';
  const hm=hmsg?`<p class="sub" style="margin:.3rem .4rem">${esc(hmsg)}</p>`:'';
- if(sh.t==='person'){const p=S.people.find(x=>x.id===sh.id);if(!p)return'';b=bubbles([{l:'Who',t:p.rel},...p.bits.map(t=>({t}))],`${faceH(p)}<b>${esc(p.name)}</b>`)+`<button class="pill wide" data-a="sayp" data-id="${p.id}">🔊 Hear who this is</button><button class="pill alt wide" data-a="close">Close</button>`}
+ if(sh.t==='person'){const p=S.people.find(x=>x.id===sh.id);if(!p)return'';b=bubbles([{l:'Who',t:p.rel},...p.bits.map(t=>({t}))],`${faceH(p)}<b>${esc(p.name)}</b>`)+`<button class="pill wide" data-a="sayp" data-id="${p.id}">Hear who this is</button><button class="pill alt wide" data-a="close">Close</button>`}
  else if(sh.t==='help'){const c=S.contact,tel=c.phone.replace(/[^\d+]/g,'');b=`<h1>Help</h1><div class="hero"><p>You are</p><p class="big">${esc(S.me.name)}</p><p style="margin-top:.8rem">You are safe. You live at</p><p class="big" style="font-size:1.5rem">${esc(S.me.home)}</p></div>${tel?`<a class="pill red wide" href="tel:${esc(tel)}">Call ${esc(c.name||'my contact')}</a>`:''}${S.me.home?`<a class="pill wide" href="${mapsTo(S.me.home)}" target="_blank" rel="noopener">Show me the way home</a>`:''}<button class="pill alt wide" data-a="needhelp" data-id="help">Tell my caregiver I need help</button>${hm}<button class="pill alt wide" data-a="loc">${lmsg||'Send my location to my caregiver'}</button><button class="pill alt wide" data-a="speak">Read this to me</button><button class="pill alt wide" data-a="close">Close</button>`}
  else if(sh.t==='alarm'){const x=doses().find(d=>d.key===sh.key);if(!x)return'';b=`<h1>Time for your medicine</h1><div class="hero"><p class="big">${esc(x.m.name)}</p><p>${esc(x.m.dose)}</p></div><button class="pill wide" style="background:var(--green)" data-a="take" data-id="${x.key}">Taken</button><button class="pill alt wide" data-a="snz" data-id="${x.key}">Remind me in 10 minutes</button><button class="pill alt wide" data-a="needhelp" data-id="med">I need help</button>${hm}`}
  else if(sh.t==='task'&&gt){const t=S.tasks.find(x=>x.id===gt.id);if(!t||!t.steps)return'';
   if(t.sup&&!gt.ok)b=`<h1>${esc(t.text)}</h1><div class="hero"><p class="big" style="font-size:1.5rem">This one is best with a helper beside you.</p><p class="sub">Please ask someone to join you before you start.</p></div><button class="pill wide" data-a="thelper">My helper is here</button><button class="pill alt wide" data-a="close">Not now</button>`;
-  else{const n=t.steps.length,i=gt.i;b=`<small class="sub">${esc(t.text)}</small><div class="dots">${t.steps.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div><p class="sub">Step ${i+1} of ${n}</p><p class="step">${esc(t.steps[i])}</p><div class="row"><button class="pill alt" data-a="trep">🔊 Say it again</button>${i>0?'<button class="pill alt" data-a="tback">Back</button>':''}</div><button class="pill wide" style="background:var(--green);margin-top:1rem" data-a="tnext">${i<n-1?'Next':'All done'}</button><button class="pill alt wide" data-a="needhelp" data-id="task">I need help</button>${hm}<button class="pill alt wide" data-a="close">Stop for now</button>`}}
- else if(sh.t==='prefs'){const sz=S.pref.size,rt=S.pref.rate;b=`<h1>Text and voice</h1><h2>Text size</h2><div class="row">${[['Normal',1],['Large',1.15],['Extra large',1.3]].map(([l,v])=>`<button class="pill ${sz===v?'':'alt'}" data-a="psize" data-id="${v}">${l}</button>`).join('')}</div><h2>Voice speed</h2><div class="row">${[['Slow',.7],['Normal',.85],['Faster',1]].map(([l,v])=>`<button class="pill ${rt===v?'':'alt'}" data-a="prate" data-id="${v}">${l}</button>`).join('')}</div><button class="pill alt wide" style="margin-top:1rem" data-a="psay">🔊 Hear a sample</button><button class="pill wide" data-a="close">Done</button>`}
+  else{const n=t.steps.length,i=gt.i;b=`<small class="sub">${esc(t.text)}</small><div class="dots">${t.steps.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div><p class="sub">Step ${i+1} of ${n}</p><p class="step">${esc(t.steps[i])}</p><div class="row"><button class="pill alt" data-a="trep">Say it again</button>${i>0?'<button class="pill alt" data-a="tback">Back</button>':''}</div><button class="pill wide" style="background:var(--green);margin-top:1rem" data-a="tnext">${i<n-1?'Next':'All done'}</button><button class="pill alt wide" data-a="needhelp" data-id="task">I need help</button>${hm}<button class="pill alt wide" data-a="close">Stop for now</button>`}}
+ else if(sh.t==='prefs'){const sz=S.pref.size,rt=S.pref.rate;b=`<h1>Text and voice</h1><h2>Text size</h2><div class="row">${[['Normal',1],['Large',1.15],['Extra large',1.3]].map(([l,v])=>`<button class="pill ${sz===v?'':'alt'}" data-a="psize" data-id="${v}">${l}</button>`).join('')}</div><h2>Voice speed</h2><div class="row">${[['Slow',.7],['Normal',.85],['Faster',1]].map(([l,v])=>`<button class="pill ${rt===v?'':'alt'}" data-a="prate" data-id="${v}">${l}</button>`).join('')}</div><button class="pill alt wide" style="margin-top:1rem" data-a="psay">Hear a sample</button><button class="pill wide" data-a="close">Done</button>`}
  else if(sh.t==='pin')b=`<h1>Caregiver</h1>${sh.err?'<p class="err">That PIN is not right.</p>':'<p class="sub">Enter the 4-digit PIN.</p>'}<input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="PIN" style="font-size:2rem;text-align:center;margin:.6rem 0"><button class="pill wide" data-a="unlock">Unlock</button><button class="pill alt wide" data-a="close">Cancel</button>`;
  else return'';
  return `<div class="scrim" ${sh.t==='alarm'?'':'data-a="close"'}></div><div class="sheet" role="dialog" aria-modal="true">${b}</div>`}
